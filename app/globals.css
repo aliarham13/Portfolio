@@ -1,26 +1,52 @@
+/* app/globals.css */
 @import "tailwindcss";
+@source "../components";
+@source "../lib";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-background: #050505;
+  --color-foreground: #ededed;
+  --color-accent: #3b82f6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-snap-type: y proximity;
+  }
+  
+  body {
+    color: var(--color-foreground);
+    background: var(--color-background);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    /* Optimizing rendering performance globally */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Optimized Webkit Scrollbar */
+::-webkit-scrollbar { width: 6px; } /* Slightly thinner for performance */
+::-webkit-scrollbar-track { background: var(--color-background); }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+/* OPTIMIZED Glassmorphism Utility (The performance saver)
+  We reduce blur from 16px to 8px and force hardware acceleration (transform-gpu).
+  On very small screens (mobile), we remove the heavy blur entirely to prevent lag.
+*/
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  @apply transform-gpu; /* Force hardware acceleration */
+  
+  /* Disable on mobile (very expensive calculation) */
+  backdrop-filter: blur(0px); 
+  -webkit-backdrop-filter: blur(0px);
+
+  /* Enable optimized version on tablet/desktop */
+  @media (min-width: 768px) {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
 }
